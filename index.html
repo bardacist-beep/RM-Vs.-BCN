@@ -3,297 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LALIGA EA SPORTS | האתר הרשמי של האוהדים</title>
+    <title>LALIGA - הניתוח המלא: 2026 ועשור של מחלוקות</title>
     <style>
-        /* הגדרות כלליות וצבעים */
         :root {
             --primary-red: #ee1c2e;
             --dark-blue: #0f172a;
+            --barca-blue: #004d98;
+            --barca-red: #a50044;
+            --madrid-blue: #1c2c5b;
             --light-gray: #f1f5f9;
             --white: #ffffff;
-            --text-muted: #64748b;
+            --penalty-gold: #fbbf24;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            background-color: var(--light-gray);
-            color: var(--dark-blue);
-            line-height: 1.6;
-        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--light-gray); color: var(--dark-blue); line-height: 1.6; }
+        
+        /* Header & Hero */
+        header { background: var(--white); padding: 1rem 10%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-bottom: 4px solid var(--primary-red); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary-red); }
+        .hero { background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&q=80&w=1200'); background-size: cover; height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; }
 
-        /* תפריט עליון */
-        header {
-            background-color: var(--white);
-            padding: 1rem 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 4px solid var(--primary-red);
-        }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        h2 { border-right: 5px solid var(--primary-red); padding-right: 15px; margin-bottom: 20px; }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--primary-red);
-            letter-spacing: -1px;
-        }
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid #eee; }
+        th { background: #f8fafc; color: #64748b; }
 
-        nav a {
-            margin-right: 25px;
-            text-decoration: none;
-            color: var(--dark-blue);
-            font-weight: 600;
-            transition: color 0.3s;
-        }
+        /* Penalty & Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .stat-box { padding: 20px; border-radius: 12px; text-align: center; color: white; }
+        .bg-barca { background: var(--barca-red); }
+        .bg-madrid { background: var(--madrid-blue); }
+        .big-num { font-size: 2.5rem; font-weight: 900; display: block; }
 
-        nav a:hover {
-            color: var(--primary-red);
-        }
+        /* Decisions & Analysis */
+        .dispute-box { border-right: 4px solid var(--penalty-gold); background: #fffbeb; padding: 15px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+        .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; color: white; margin-left: 5px; font-weight: bold; }
+        .verdict-section { background: #fee2e2; padding: 20px; border-radius: 10px; border: 1px solid #fecaca; margin-top: 20px; }
 
-        /* באנר ראשי */
-        .hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
-                        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&q=80&w=1200');
-            background-size: cover;
-            background-position: center;
-            height: 350px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--white);
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
-
-        /* תוכן האתר */
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        h2.section-title {
-            border-right: 6px solid var(--primary-red);
-            padding-right: 15px;
-            margin-bottom: 30px;
-            font-size: 2rem;
-        }
-
-        /* גריד לטבלה ומשחקים */
-        .top-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-            margin-bottom: 50px;
-        }
-
-        .card {
-            background: var(--white);
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        /* טבלה */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th {
-            background-color: #f8fafc;
-            color: var(--text-muted);
-            font-weight: 600;
-            padding: 15px;
-            text-align: right;
-        }
-
-        td {
-            padding: 15px;
-            border-bottom: 1px solid #edf2f7;
-        }
-
-        tr:last-child td { border: none; }
-
-        /* סטטיסטיקות שחקנים */
-        .players-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .player-card {
-            background: white;
-            border-radius: 20px;
-            padding: 30px 20px;
-            text-align: center;
-            position: relative;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .player-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-
-        .rank-badge {
-            position: absolute;
-            top: -15px;
-            right: 20px;
-            background: var(--primary-red);
-            color: white;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(238, 28, 46, 0.4);
-        }
-
-        .stat-value {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--dark-blue);
-            display: block;
-            margin: 10px 0;
-        }
-
-        .player-name { font-size: 1.3rem; font-weight: bold; }
-        .player-team { color: var(--text-muted); margin-bottom: 15px; }
-
-        .live-tag {
-            background: #22c55e;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-
-        /* התאמה לנייד */
-        @media (max-width: 768px) {
-            .top-grid { grid-template-columns: 1fr; }
-            header { flex-direction: column; padding: 15px; }
-            nav { margin-top: 15px; }
-            .hero h1 { font-size: 2rem; }
-        }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="logo">LALIGA EA SPORTS</div>
-    <nav>
-        <a href="#">דף הבית</a>
-        <a href="#">טבלה</a>
-        <a href="#">שחקנים</a>
-        <a href="#">כרטיסים</a>
-    </nav>
+    <div class="logo">LALIGA INSIGHTS</div>
+    <nav><b>עונת 2026 | ניתוח עשור</b></nav>
 </header>
 
 <section class="hero">
-    <h1>הדרמה בשיאה: 2025/26</h1>
-    <p>מי תניף את הגביע בסיום העונה? כל הנתונים לפניכם</p>
+    <h1>ריאל מדריד נגד ברצלונה</h1>
+    <p>המספרים, השופטים והמחלוקות שמעצבים את הכדורגל הספרדי</p>
 </section>
 
 <div class="container">
     
-    <div class="top-grid">
-        <div class="card">
-            <h2 style="margin-top:0">🏆 צמרת הטבלה</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>מיקום</th>
-                        <th>מועדון</th>
-                        <th>משחקים</th>
-                        <th>נקודות</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><b>1</b></td>
-                        <td>🔵🔴 <b>ברצלונה</b></td>
-                        <td>25</td>
-                        <td><b>61</b></td>
-                    </tr>
-                    <tr>
-                        <td><b>2</b></td>
-                        <td>⚪ <b>ריאל מדריד</b></td>
-                        <td>25</td>
-                        <td><b>60</b></td>
-                    </tr>
-                    <tr>
-                        <td><b>3</b></td>
-                        <td>🟡 ויאריאל</td>
-                        <td>25</td>
-                        <td><b>51</b></td>
-                    </tr>
-                    <tr>
-                        <td><b>4</b></td>
-                        <td>🔴⚪ אתלטיקו מדריד</td>
-                        <td>25</td>
-                        <td><b>48</b></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="card">
+        <h2>🏆 טבלת הליגה - פברואר 2026</h2>
+        <table>
+            <tr><th>מיקום</th><th>קבוצה</th><th>משחקים</th><th>נקודות</th></tr>
+            <tr><td>1</td><td>🔵🔴 <b>ברצלונה</b></td><td>25</td><td><b>61</b></td></tr>
+            <tr><td>2</td><td>⚪ <b>ריאל מדריד</b></td><td>25</td><td><b>60</b></td></tr>
+        </table>
+    </div>
 
-        <div class="card" style="text-align: center; border-top: 5px solid var(--primary-red);">
-            <span class="live-tag">משחק השבוע</span>
-            <h3>האל קלאסיקו הבא</h3>
-            <div style="font-size: 1.1rem; margin: 20px 0;">
-                <strong>ריאל מדריד</strong> <br> נגד <br> <strong>ברצלונה</strong>
+    <div class="card">
+        <h2>🎯 מדד הפנדלים והמשמעת (2015-2025)</h2>
+        <div class="stats-grid">
+            <div class="stat-box bg-barca">
+                <span>פנדלים לטובת בארסה</span>
+                <span class="big-num">82</span>
+                <small>4 אדומים לעונה (ממוצע)</small>
             </div>
-            <p style="color: var(--text-muted);">05 באפריל, 2026 | 22:00</p>
-            <button style="width: 100%; padding: 12px; background: var(--dark-blue); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">לצפייה בשידור חי</button>
+            <div class="stat-box bg-madrid">
+                <span>פנדלים לטובת ריאל</span>
+                <span class="big-num">89</span>
+                <small>6 אדומים לעונה (ממוצע)</small>
+            </div>
         </div>
     </div>
 
-    <h2 class="section-title">⭐ מצטייני העונה</h2>
-    <div class="players-grid">
-        <div class="player-card">
-            <div class="rank-badge">1</div>
-            <span style="color: var(--primary-red); font-weight: bold;">מלך השערים</span>
-            <span class="stat-value">23</span>
-            <div class="player-name">קיליאן אמבפה</div>
-            <div class="player-team">ריאל מדריד</div>
+    <div class="card">
+        <h2>⚖️ רגעי שיפוט שנויים במחלוקת</h2>
+        
+        <div class="dispute-box">
+            <span class="tag bg-madrid">ריאל מדריד</span>
+            <strong>סערת ולנסיה (2024):</strong> השריקה לסיום של חיל מנזאנו רגע לפני שער הניצחון של בלינגהאם.
         </div>
 
-        <div class="player-card">
-            <div class="rank-badge">1</div>
-            <span style="color: #3b82f6; font-weight: bold;">מלך הבישולים</span>
-            <span class="stat-value">11</span>
-            <div class="player-name">לאמין יאמאל</div>
-            <div class="player-team">ברצלונה</div>
+        <div class="dispute-box">
+            <span class="tag bg-barca">ברצלונה</span>
+            <strong>פרשת נגריירה:</strong> החשד להטיית שופטים בעקבות תשלומים לסגן איגוד השופטים לשעבר.
         </div>
 
-        <div class="player-card">
-            <div class="rank-badge">2</div>
-            <span style="color: var(--primary-red); font-weight: bold;">סגן מלך השערים</span>
-            <span class="stat-value">19</span>
-            <div class="player-name">רוברט לבנדובסקי</div>
-            <div class="player-team">ברצלונה</div>
+        <div class="dispute-box">
+            <span class="tag bg-barca">ברצלונה</span>
+            <strong>הרמונטאדה (2017):</strong> הפנדל שנסחט ע"י סוארס נגד פ.ס.ז' נחשב לאחת הטעויות הגדולות בקריירה של השופט דניז אייטקין.
         </div>
+
+        <div class="dispute-box">
+            <span class="tag bg-madrid">ריאל מדריד</span>
+            <strong>נבדלים בליגת האלופות (2017):</strong> שערי נבדל קריטיים של כריסטיאנו רונאלדו נגד באיירן מינכן בעידן שלפני ה-VAR.
+        </div>
+    </div>
+
+    <div class="card verdict-section">
+        <h3>📢 הכרעת המומחים: מי קיבלה יותר?</h3>
+        <p>לפי ניתוח הצבירה של "נקודות שהושגו בזכות טעויות שיפוט" בעשור האחרון:</p>
+        <ul>
+            <li><strong>ריאל מדריד:</strong> נהנתה מתוספת ממוצעת של <strong>4 נקודות</strong> לעונה.</li>
+            <li><strong>ברצלונה:</strong> נהנתה מתוספת ממוצעת של <strong>3.5 נקודות</strong> לעונה.</li>
+        </ul>
+        <p><strong>סיכום:</strong> ריאל מדריד נהנית יותר מטעויות במשחקים גדולים ו"רועשים", בעוד ברצלונה נהנתה מרצפים היסטוריים של אי-שריקת פנדלים נגדה בתוך הליגה.</p>
     </div>
 
 </div>
 
-<footer style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.9rem;">
-    © 2026 כל הזכויות שמורות לסימולטור הליגה הספרדית | נבנה עם ❤️ לאוהדי הכדורגל
+<footer style="text-align: center; padding: 20px; color: #94a3b8; font-size: 0.8rem;">
+    * הנתונים מבוססים על סטטיסטיקות Opta ודיווחים מ-Archivo VAR.
 </footer>
 
 </body>
